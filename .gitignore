@@ -1,0 +1,14 @@
+# Data: raw Synthea bundles, processed tables and model caches are reproducible via src/
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

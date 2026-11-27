@@ -1,0 +1,282 @@
+{
+  "generated_utc": "2026-11-27T14:31:45+00:00",
+  "data": {
+    "source": "Synthea 100-patient sample, FHIR R4",
+    "patients": 112,
+    "notes_total": 7548,
+    "notes_used": 1342,
+    "max_notes_per_patient": 12,
+    "sampling_seed": 42,
+    "label_prevalence_used_notes": {
+      "hypertension": 0.2534,
+      "diabetes_spectrum": 0.392,
+      "obesity": 0.3674,
+      "metabolic_syndrome": 0.1751,
+      "ischemic_heart_disease": 0.1304
+    },
+    "patients_ever_positive_used_notes": {
+      "hypertension": 36,
+      "diabetes_spectrum": 54,
+      "obesity": 48,
+      "metabolic_syndrome": 24,
+      "ischemic_heart_disease": 21
+    }
+  },
+  "ner": {
+    "model": "d4data/biomedical-ner-all",
+    "revision": "015a4050c9ac99722e61c547aa9b4282bcbedc7f",
+    "min_score": 0.5,
+    "entities_total": 53495,
+    "entities_per_note_mean": 39.8621,
+    "entity_type_counts": {
+      "History": 10767,
+      "Medication": 8506,
+      "Dosage": 6601,
+      "Administration": 4750,
+      "Sign_symptom": 4140,
+      "Detailed_description": 3079,
+      "Disease_disorder": 2773,
+      "Diagnostic_procedure": 2643,
+      "Personal_background": 1690,
+      "Age": 1446,
+      "Family_history": 1297,
+      "Date": 1248,
+      "Biological_structure": 1083,
+      "Therapeutic_procedure": 1080,
+      "Lab_value": 954,
+      "Sex": 437,
+      "Clinical_event": 355,
+      "Activity": 304,
+      "Severity": 175,
+      "Occupation": 82,
+      "Coreference": 49,
+      "Duration": 18,
+      "Nonbiological_location": 9,
+      "Quantitative_concept": 6,
+      "Time": 2,
+      "Other_event": 1
+    },
+    "coverage_vs_fhir": {
+      "all": {
+        "n_items": 5569,
+        "recall_type_matched": 0.3846,
+        "recall_any_type": 0.6138,
+        "verbatim_mention_rate": 1.0
+      },
+      "Condition": {
+        "n_items": 1021,
+        "recall_type_matched": 0.4838,
+        "recall_any_type": 0.6396,
+        "verbatim_mention_rate": 1.0
+      },
+      "MedicationRequest": {
+        "n_items": 774,
+        "recall_type_matched": 0.885,
+        "recall_any_type": 0.9574,
+        "verbatim_mention_rate": 1.0
+      },
+      "Procedure": {
+        "n_items": 3774,
+        "recall_type_matched": 0.2552,
+        "recall_any_type": 0.5363,
+        "verbatim_mention_rate": 1.0
+      }
+    }
+  },
+  "classification": {
+    "validation": "5-fold GroupKFold by patient_id (out-of-fold predictions)",
+    "masking": {
+      "vocab_terms": 372,
+      "notes_with_residual_semantic_tag_after_masking": 0.0045
+    },
+    "embedding_model": {
+      "name": "emilyalsentzer/Bio_ClinicalBERT",
+      "revision": "d5892b39a4adaed74b92212a44081509db72f87b",
+      "max_tokens": 512,
+      "pooling": "attention-masked mean of last hidden layer"
+    },
+    "explicit_mention_rates": {
+      "hypertension": {
+        "positive_notes": 340,
+        "positive_notes_naming_condition": 0.0176,
+        "negative_notes_naming_condition": 0.0
+      },
+      "diabetes_spectrum": {
+        "positive_notes": 526,
+        "positive_notes_naming_condition": 0.0323,
+        "negative_notes_naming_condition": 0.0
+      },
+      "obesity": {
+        "positive_notes": 493,
+        "positive_notes_naming_condition": 0.0365,
+        "negative_notes_naming_condition": 0.0
+      },
+      "metabolic_syndrome": {
+        "positive_notes": 235,
+        "positive_notes_naming_condition": 0.0298,
+        "negative_notes_naming_condition": 0.0
+      },
+      "ischemic_heart_disease": {
+        "positive_notes": 175,
+        "positive_notes_naming_condition": 0.1714,
+        "negative_notes_naming_condition": 0.0
+      }
+    },
+    "primary_model": "tfidf_masked",
+    "results": {
+      "tfidf_full": {
+        "per_label": {
+          "hypertension": {
+            "prevalence": 0.2534,
+            "auroc": 0.9585,
+            "average_precision": 0.908,
+            "f1_at_0.5": 0.8239,
+            "brier": 0.0821
+          },
+          "diabetes_spectrum": {
+            "prevalence": 0.392,
+            "auroc": 0.8869,
+            "average_precision": 0.8432,
+            "f1_at_0.5": 0.7619,
+            "brier": 0.1392
+          },
+          "obesity": {
+            "prevalence": 0.3674,
+            "auroc": 0.832,
+            "average_precision": 0.6959,
+            "f1_at_0.5": 0.6627,
+            "brier": 0.1646
+          },
+          "metabolic_syndrome": {
+            "prevalence": 0.1751,
+            "auroc": 0.9339,
+            "average_precision": 0.8197,
+            "f1_at_0.5": 0.7121,
+            "brier": 0.0797
+          },
+          "ischemic_heart_disease": {
+            "prevalence": 0.1304,
+            "auroc": 0.8417,
+            "average_precision": 0.4125,
+            "f1_at_0.5": 0.383,
+            "brier": 0.106
+          }
+        },
+        "macro": {
+          "auroc": 0.8906,
+          "average_precision": 0.7358,
+          "f1_at_0.5": 0.6687,
+          "brier": 0.1143
+        },
+        "micro": {
+          "auroc": 0.9066,
+          "average_precision": 0.7852,
+          "f1_at_0.5": 0.7062
+        },
+        "display_name": "TF-IDF + LR, full text (diagnoses unmasked)"
+      },
+      "tfidf_masked": {
+        "per_label": {
+          "hypertension": {
+            "prevalence": 0.2534,
+            "auroc": 0.9635,
+            "average_precision": 0.9135,
+            "f1_at_0.5": 0.8584,
+            "brier": 0.0742
+          },
+          "diabetes_spectrum": {
+            "prevalence": 0.392,
+            "auroc": 0.89,
+            "average_precision": 0.8508,
+            "f1_at_0.5": 0.7759,
+            "brier": 0.1367
+          },
+          "obesity": {
+            "prevalence": 0.3674,
+            "auroc": 0.8241,
+            "average_precision": 0.6973,
+            "f1_at_0.5": 0.6382,
+            "brier": 0.1666
+          },
+          "metabolic_syndrome": {
+            "prevalence": 0.1751,
+            "auroc": 0.9358,
+            "average_precision": 0.8473,
+            "f1_at_0.5": 0.7382,
+            "brier": 0.0758
+          },
+          "ischemic_heart_disease": {
+            "prevalence": 0.1304,
+            "auroc": 0.7928,
+            "average_precision": 0.3148,
+            "f1_at_0.5": 0.3787,
+            "brier": 0.1209
+          }
+        },
+        "macro": {
+          "auroc": 0.8812,
+          "average_precision": 0.7248,
+          "f1_at_0.5": 0.6779,
+          "brier": 0.1148
+        },
+        "micro": {
+          "auroc": 0.9027,
+          "average_precision": 0.7893,
+          "f1_at_0.5": 0.7087
+        },
+        "display_name": "TF-IDF + LR, diagnosis-masked"
+      },
+      "clinicalbert_masked": {
+        "per_label": {
+          "hypertension": {
+            "prevalence": 0.2534,
+            "auroc": 0.9522,
+            "average_precision": 0.8628,
+            "f1_at_0.5": 0.8167,
+            "brier": 0.0754
+          },
+          "diabetes_spectrum": {
+            "prevalence": 0.392,
+            "auroc": 0.8757,
+            "average_precision": 0.8268,
+            "f1_at_0.5": 0.7405,
+            "brier": 0.1488
+          },
+          "obesity": {
+            "prevalence": 0.3674,
+            "auroc": 0.8005,
+            "average_precision": 0.6288,
+            "f1_at_0.5": 0.6292,
+            "brier": 0.1975
+          },
+          "metabolic_syndrome": {
+            "prevalence": 0.1751,
+            "auroc": 0.9134,
+            "average_precision": 0.7993,
+            "f1_at_0.5": 0.6931,
+            "brier": 0.0833
+          },
+          "ischemic_heart_disease": {
+            "prevalence": 0.1304,
+            "auroc": 0.7675,
+            "average_precision": 0.3193,
+            "f1_at_0.5": 0.3518,
+            "brier": 0.1422
+          }
+        },
+        "macro": {
+          "auroc": 0.8619,
+          "average_precision": 0.6874,
+          "f1_at_0.5": 0.6463,
+          "brier": 0.1295
+        },
+        "micro": {
+          "auroc": 0.8838,
+          "average_precision": 0.7314,
+          "f1_at_0.5": 0.6767
+        },
+        "display_name": "Bio_ClinicalBERT + LR, diagnosis-masked"
+      }
+    }
+  }
+}

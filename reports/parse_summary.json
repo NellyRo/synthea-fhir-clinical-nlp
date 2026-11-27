@@ -1,0 +1,27 @@
+{
+  "patient_bundles": 112,
+  "non_patient_bundles": 2,
+  "notes": 7548,
+  "notes_from_documentreference": 7548,
+  "notes_from_diagnosticreport": 0,
+  "empty_or_corrupt_notes": 0,
+  "conditions": 4017,
+  "encounter_items": 29730,
+  "patients": 112,
+  "notes_per_patient_median": 36.0,
+  "note_words_median": 207.0,
+  "label_prevalence_notes": {
+    "hypertension": 0.5246,
+    "diabetes_spectrum": 0.6163,
+    "obesity": 0.571,
+    "metabolic_syndrome": 0.4107,
+    "ischemic_heart_disease": 0.3845
+  },
+  "label_patients_ever_positive": {
+    "hypertension": 37,
+    "diabetes_spectrum": 55,
+    "obesity": 48,
+    "metabolic_syndrome": 25,
+    "ischemic_heart_disease": 21
+  }
+}
