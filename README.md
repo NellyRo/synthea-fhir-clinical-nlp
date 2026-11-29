@@ -268,3 +268,7 @@ out["probabilities"]   # {'hypertension': 0.87, 'diabetes_spectrum': 0.93, ...}
 * **`d4data/biomedical-ner-all`:** Apache-2.0.
 * **`emilyalsentzer/Bio_ClinicalBERT`:** MIT.
   > Alsentzer E, et al. *Publicly Available Clinical BERT Embeddings.* Clinical NLP Workshop 2019.
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE), Copyright (c) 2026 Nelly Eke Okoroafo. The MIT License covers the code only. The datasets and pretrained models it downloads remain under their own licences and terms of use, as listed above.
