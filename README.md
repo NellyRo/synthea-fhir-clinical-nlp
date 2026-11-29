@@ -1,5 +1,17 @@
 # Clinical NLP on HL7 FHIR R4: Synthea Notes → Entities → Cardiometabolic Phenotypes
 
+## At a glance
+
+| | |
+|---|---|
+| **Question** | How much clinical information can NLP recover from notes, and can note text identify cardiometabolic conditions recorded in the structured FHIR record? |
+| **Data** | Synthea FHIR R4 sample: 112 synthetic patients, 7,548 clinical notes (1,342 analysed). |
+| **Methods** | FHIR R4 parsing and base64 note decoding, biomedical NER (d4data/biomedical-ner-all), TF-IDF and Bio_ClinicalBERT classifiers, diagnosis masking, patient-grouped cross-validation. |
+| **Key result** | NER recovers **88.5%** of prescribed medications but only 48% of diagnoses and 26% of procedures. Diagnosis-masked classifier: macro AUROC **0.88** (hypertension 0.96). |
+| **Engineering** | 18 tests (FHIR parsing, patient leakage, end-to-end inference), Docker. |
+
+![Phenotype classification performance](reports/classification_performance.png)
+
 A reproducible pipeline that:
 
 1. **downloads** the public [Synthea](https://synthetichealth.github.io/synthea/) 100-patient sample in **HL7 FHIR R4** format;
