@@ -275,7 +275,7 @@ out["probabilities"]   # {'hypertension': 0.87, 'diabetes_spectrum': 0.93, ...}
 
 ## Data & model licences
 
-* **Synthea sample data:** synthetic records generated with [Synthea](https://github.com/synthetichealth/synthea) (Apache-2.0 software).
+* **Synthea sample data:** synthetic records generated with [Synthea](https://github.com/synthetichealth/synthea) (Apache-2.0 software). The records carry SNOMED CT, LOINC and RxNorm codes assigned by Synthea. This repository uses only those codes as they appear in the synthetic data, including the short SNOMED CT value sets in `src/parse_fhir.py`; it does not use or redistribute any SNOMED CT release files or OMOP/Athena vocabulary tables. SNOMED CT® is a registered trademark of SNOMED International.
   > Walonoski J, et al. *Synthea: An approach, method, and software mechanism for generating synthetic patients and the synthetic electronic health care record.* JAMIA 2018;25(3):230–238.
 * **`d4data/biomedical-ner-all`:** Apache-2.0.
 * **`emilyalsentzer/Bio_ClinicalBERT`:** MIT.
